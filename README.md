@@ -41,3 +41,7 @@ npm run smoke
 - [Lucide](https://www.npmjs.com/package/lucide-static/v/1.97.0) icons include [ISC and Feather MIT notices](demo/assets/Icons-LICENSE.txt).
 
 In the US and other countries, Vercel, the Vercel design, Next.js and related marks, designs and logos are trademarks or registered trademarks of Vercel, Inc. or its affiliates. See the [brand guidelines](https://vercel.com/geist/brands).
+
+## Licence
+
+Original code and content are available under the [MIT License](LICENSE). Geist and Geist Mono remain under the [SIL Open Font License 1.1](demo/assets/Geist-LICENSE.txt), and Lucide icons remain under the [ISC and Feather MIT licences](demo/assets/Icons-LICENSE.txt).
