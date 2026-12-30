@@ -2,7 +2,7 @@
 
 An unofficial concept for the Vercel dashboard. Not affiliated with Vercel.
 
-**Live demo** · Link to come
+**Live demo** · [https://mathieuhj.github.io/build-decisions/](https://mathieuhj.github.io/build-decisions/)
 
 ![The Elastic notice compares 33 seconds saved with 3.75 times the cost per build.](demo/assets/preview.png)
 
