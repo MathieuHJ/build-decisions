@@ -1,15 +1,5 @@
-@font-face {
-  font-family: Geist;
-  src: url(../assets/Geist.woff2) format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: GM;
-  src: url(../assets/GeistMono.woff2) format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
+@import '../assets/dashboard.css';
+
 :root {
   color-scheme: dark;
   --text: #ededed;
