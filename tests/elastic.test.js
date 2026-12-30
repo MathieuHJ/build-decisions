@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
+  applyDecision,
   compare,
   cost,
   decide,
@@ -102,4 +103,21 @@ test('time and price use paired groups of 20 warm production builds, unlike week
     limits.map((limit) => money(replay(rows, limit).capped)),
     ['$89.43', '$178.86', '$215.28', '$312.38', '$312.38']
   )
+})
+
+test('saving a ceiling preserves protection, and keeping a machine sets no new ceiling', () => {
+  const protectedState = sample('memory')
+  const saved = applyDecision({ ...protectedState, draft: 4 }, 'save')
+  assert.equal(saved.limit, 4)
+  assert.equal(saved.current, 14)
+  assert.deepEqual(saved.changes, [])
+  assert.equal(protectedState.limit, 8)
+  const original = sample()
+  assert.equal(applyDecision(original, 'keep').limit, Infinity)
+  const back = applyDecision(original, 'back')
+  assert.equal(back.current, 8)
+  assert.equal(back.limit, 8)
+  assert.equal(back.changes.length, 1)
+  assert.equal(original.current, 30)
+  assert.equal(original.changes.length, 0)
 })

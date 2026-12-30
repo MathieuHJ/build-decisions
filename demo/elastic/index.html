@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' data:; connect-src 'none'; object-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Elastic Build Machines · Unofficial concept</title>
+    <link rel="icon" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <aside id="rail" aria-label="Project context"></aside>
+      <section id="workspace">
+        <header class="bar">
+          <div class="flex">
+            <button
+              class="icon desktop"
+              data-act="rail"
+              aria-label="Toggle sidebar"
+              aria-controls="rail"
+              aria-expanded="true"
+              data-icon="SidebarLeft"
+            ></button>
+            <span class="brand" data-icon="Box"></span><b>storefront</b>
+          </div>
+          <div class="breadcrumb">Settings <span>/</span> Build and Deployment</div>
+          <button
+            id="bell"
+            class="icon"
+            data-icon="Bell"
+            aria-label="Notifications"
+            aria-expanded="false"
+            data-act="notifications"
+            aria-controls="popover"
+          ></button>
+          <div id="popover" hidden></div>
+        </header>
+        <main>
+          <div class="layout">
+            <h1>Build and Deployment</h1>
+            <section id="machine" aria-labelledby="cardTitle">
+              <header class="split">
+                <h2 id="cardTitle">Build Machine</h2>
+                <button
+                  id="history"
+                  aria-controls="records"
+                  data-act="history"
+                  class="button small"
+                  aria-expanded="false"
+                >
+                  <i data-icon="ClockRewind"></i>History
+                </button>
+              </header>
+              <div id="machineSummary" class="split"></div>
+              <div id="records" hidden></div>
+              <section id="notice" aria-label="Elastic build machine notice">
+                <div id="context" class="split"></div>
+                <div id="headline"></div>
+                <div id="body"></div>
+                <div id="limit">
+                  <button
+                    id="edit"
+                    data-act="edit"
+                    class="split"
+                    aria-expanded="false"
+                    aria-controls="editor"
+                  >
+                    <b>Speed limit</b>
+                    <span class="flex"
+                      ><span id="value"></span><i data-icon="ChevronDown"></i
+                    ></span>
+                  </button>
+                  <div id="editor" hidden>
+                    <div
+                      class="segments"
+                      role="radiogroup"
+                      aria-label="Maximum vCPUs for speed upgrades"
+                    >
+                      <span id="thumb"></span>
+                    </div>
+                    <div id="replay" aria-live="polite"></div>
+                    <p id="capNote" class="help" hidden>
+                      30 vCPUs is today’s maximum. No limit allows future sizes.
+                    </p>
+                    <p class="help">
+                      Elastic can still scale down or exceed this limit to help builds finish.
+                    </p>
+                  </div>
+                </div>
+                <div id="actions"></div>
+              </section>
+              <p id="terms">
+                Rates start at $0.0035 per CPU minute. Check your team’s rate and regional pricing.
+              </p>
+            </section>
+          </div>
+        </main>
+      </section>
+    </div>
+    <div id="say" class="sr" role="status" aria-atomic="true"></div>
+  </body>
+</html>
