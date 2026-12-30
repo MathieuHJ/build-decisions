@@ -1,3 +1,4 @@
+import '../assets/dashboard.js'
 import { icon } from '../assets/icons.js'
 import { applyDecision, limits, limitLabel } from './model.js'
 import { sample, samples } from './samples.js'

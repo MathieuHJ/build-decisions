@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#101010" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Build decisions · Elastic builds</title>
+    <meta
+      name="description"
+      content="Compare time and cost after a build machine change, then try a speed limit. An unofficial concept, not affiliated with Vercel."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Build decisions · Elastic builds" />
+    <meta
+      property="og:description"
+      content="Is 33 seconds worth 3.75 times the cost? Try an unofficial concept with fictional builds."
+    />
+    <meta property="og:image" content="assets/preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="An Elastic build comparison showing time saved and cost per build."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="assets/preview.png" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1><img src="assets/favicon.svg" width="23" height="23" alt="" />Build decisions</h1>
+        <p>Unofficial concept. Not affiliated with Vercel.</p>
+        <a id="notes" href="#elastic-notes"
+          ><span class="notes-label"><span class="long">Design </span>notes</span>
+          <span aria-hidden="true">↓</span></a
+        >
+      </header>
+      <div class="toolbar">
+        <h2>Elastic builds</h2>
+        <div class="controls">
+          <label for="samples">Sample</label>
+          <div class="picker">
+            <select id="samples" aria-label="Sample" disabled></select>
+            <i data-icon="ChevronDown"></i>
+          </div>
+          <button id="later" hidden>After 2 days <i data-icon="ArrowRight"></i></button>
+          <button
+            id="reset"
+            aria-label="Reset prototype"
+            title="Reset prototype"
+            data-icon="RefreshClockwise"
+          ></button>
+          <a
+            id="open"
+            href="elastic/index.html"
+            target="_blank"
+            rel="noopener"
+            aria-label="Open prototype in a new tab"
+            title="Open separately"
+            data-icon="ArrowUpRight"
+          ></a>
+        </div>
+      </div>
+      <section id="machine" aria-label="Elastic builds">
+        <iframe
+          src="elastic/index.html"
+          title="Elastic build machine notice and speed limit"
+        ></iframe>
+        <article id="elastic-notes" tabindex="-1">
+          <h2>Was the faster build worth it?</h2>
+          <p>
+            Moving from 8 to 30 vCPUs changes the price immediately. The time saved takes longer to
+            measure. Try <b>Just changed</b>, then <b>After 2 days</b> to see the difference.
+          </p>
+          <p>
+            Open <b>Speed limit</b> to reprice a week of fictional builds at $0.0035 per CPU minute.
+            The estimate holds durations fixed. A smaller machine could take longer, and a build at
+            risk of failing can still use a larger one.
+          </p>
+          <nav aria-label="Elastic sources">
+            <a href="https://community.vercel.com/t/elastic-build-machines-feedback-thread/49515"
+              >Owner feedback</a
+            >
+            <a href="https://vercel.com/docs/builds/managing-builds">Build pricing</a>
+            <a
+              href="https://vercel.com/changelog/elastic-build-machines-can-now-select-a-14-vcpu-machine"
+              >Machine sizes</a
+            >
+          </nav>
+        </article>
+      </section>
+      <footer>
+        <a href="#top">Back to prototype ↑</a>
+        <p>
+          Sample data only. No account connection.
+          <a href="assets/Geist-LICENSE.txt">Font licence</a> ·
+          <a href="assets/Icons-LICENSE.txt">Icon licences</a>
+        </p>
+        <p>
+          In the US and other countries, Vercel, the Vercel design, Next.js and related marks,
+          designs and logos are trademarks or registered trademarks of Vercel, Inc. or its
+          affiliates.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

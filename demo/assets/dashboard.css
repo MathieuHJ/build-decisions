@@ -1,0 +1,36 @@
+@font-face {
+  font-family: Geist;
+  src: url(Geist.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: GM;
+  src: url(GeistMono.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+body:has(.standalone) {
+  display: flex;
+  flex-direction: column;
+}
+body:has(.standalone) > div:first-child {
+  flex: 1;
+  min-height: 0;
+}
+.standalone {
+  flex: none;
+  background: #101010;
+  border-top: 1px solid #292929;
+  color: #bbb;
+  font-size: 12px;
+  text-align: center;
+  padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+}
+.standalone a {
+  margin-left: 10px;
+  color: #eee;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
