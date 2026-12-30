@@ -75,3 +75,30 @@ export function compare(builds, from, to) {
   if (!before.length || !after.length) return null
   return { before: summarize(before), after: summarize(after) }
 }
+
+// A saved speed policy can shrink an ordinary assignment. It must never undo protection.
+export function applyDecision(state, action) {
+  const limit = action === 'back' ? state.event.from : action === 'save' ? state.draft : state.limit
+  const protectedMove = state.event?.kind === 'need'
+  const current =
+    protectedMove || state.name === 'empty' ? state.current : Math.min(state.current, limit)
+  const changed = current !== state.current
+  const changes = changed
+    ? [['Just now', `${state.current} → ${current}`, 'Owner set a speed limit'], ...state.changes]
+    : state.changes
+  let feedback = 'Elastic can still adjust the machine as the workload changes.'
+  if (changed) feedback = 'The next build can use a smaller machine. Elastic stays on.'
+  if (protectedMove)
+    feedback = 'Memory protection is still active. This change only affects speed upgrades.'
+  return {
+    ...state,
+    limit,
+    current,
+    changes,
+    feedback,
+    decision: action === 'keep' ? 'Kept 30 vCPUs' : 'Speed limit saved',
+    draft: null,
+    details: false,
+    unread: false,
+  }
+}
